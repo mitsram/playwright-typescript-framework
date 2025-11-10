@@ -1,7 +1,7 @@
 
 import { Page } from '@playwright/test';
 import { BasePage } from '../../../src/core/base/BasePage';
-import { IElementOptions } from '../../../src/types/IElementOptions';
+import { TextBox, Button } from '../../../src/core/elements';
 
 export class LoginPage extends BasePage {
 
@@ -26,7 +26,7 @@ export class LoginPage extends BasePage {
   public async isDisplayed(): Promise<boolean> {
     try {
       await this.waitForElement(this.selectors.pageTitle);
-      return await this.elementActions.isElementVisibleAsync(this.selectors.loginButton);
+      return await Button(this.selectors.loginButton).isVisible();
     } catch (error) {
       return false;
     }
@@ -35,15 +35,13 @@ export class LoginPage extends BasePage {
   /**
    * Perform login action
    */
-  public async login(username: string, password: string, options?: IElementOptions): Promise<void> {
-
+  public async login(username: string, password: string): Promise<void> {
     this.logger.info(`Attempting login with username: ${username}`);    
     
-    await this.elementActions.fillTextFieldAsync(this.selectors.usernameField, username, { retryOnFailure: true, ...options });    
-    await this.elementActions.fillTextFieldAsync(this.selectors.passwordField, password, { retryOnFailure: true, ...options });    
-    await this.elementActions.clickButtonAsync(this.selectors.loginButton, { retryOnFailure: true, ...options });
+    await TextBox(this.selectors.usernameField).fill(username);
+    await TextBox(this.selectors.passwordField).fill(password);
+    await Button(this.selectors.loginButton).click();
 
-    // Wait for navigation
     await this.waitActions.waitForLoadState('networkidle');
     
     this.logger.info('Login action completed');
@@ -57,26 +55,67 @@ export class LoginPage extends BasePage {
     await this.login(username, password);
   }
   
-
   /**
    * Get error message
    */
   public async getErrorMessage(): Promise<string> {
-    return await this.elementActions.getTextAsync(this.selectors.errorMessage);
+    return await Button(this.selectors.errorMessage).getText();
   }
 
   /**
    * Check if error message is displayed
    */
   public async isErrorDisplayed(): Promise<boolean> {
-    return await this.elementActions.isElementVisibleAsync(this.selectors.errorMessage, { stopOnError: false });
+    return await Button(this.selectors.errorMessage).isVisible({ stopOnError: false });
   }  
 
   /**
    * Clear login form
    */
   public async clearForm(): Promise<void> {
-    await this.elementActions.clearTextFieldAsync(this.selectors.usernameField);
-    await this.elementActions.clearTextFieldAsync(this.selectors.passwordField);
+    await TextBox(this.selectors.usernameField).clear();
+    await TextBox(this.selectors.passwordField).clear();
+  }
+
+  /**
+   * Get username field value
+   */
+  public async getUsernameValue(): Promise<string> {
+    return await TextBox(this.selectors.usernameField).getValue();
+  }
+
+  /**
+   * Type username slowly (with delay)
+   */
+  public async typeUsername(username: string, delay: number = 100): Promise<void> {
+    await TextBox(this.selectors.usernameField).type(username, delay);
+  }
+
+  /**
+   * Check if login button is enabled
+   */
+  public async isLoginButtonEnabled(): Promise<boolean> {
+    return await Button(this.selectors.loginButton).isEnabled();
+  }
+
+  /**
+   * Hover over login button
+   */
+  public async hoverLoginButton(): Promise<void> {
+    await Button(this.selectors.loginButton).hover();
+  }
+
+  /**
+   * Press Enter key in password field
+   */
+  public async pressEnterInPassword(): Promise<void> {
+    await TextBox(this.selectors.passwordField).pressKey('Enter');
+  }
+
+  /**
+   * Focus on username field
+   */
+  public async focusUsername(): Promise<void> {
+    await TextBox(this.selectors.usernameField).focus();
   }
 }

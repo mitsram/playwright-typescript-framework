@@ -61,4 +61,48 @@ export class TextField extends BaseElement {
       options
     );
   }
+
+  public async focus(options: IElementOptions = {}): Promise<void> {
+    await this.executeWithRetry(
+      async () => {
+        await this.waitForVisible(options.timeout);
+        await this.getLocator().focus();
+      },
+      'focus on text field',
+      options
+    );
+  }
+
+  public async blur(options: IElementOptions = {}): Promise<void> {
+    await this.executeWithRetry(
+      async () => {
+        await this.getLocator().blur();
+      },
+      'blur text field',
+      options
+    );
+  }
+
+  public async getAttribute(attributeName: string, options: IElementOptions = {}): Promise<string | null> {
+    return this.executeWithRetry(
+      async () => {
+        await this.waitForVisible(options.timeout);
+        return await this.getLocator().getAttribute(attributeName);
+      },
+      `get attribute '${attributeName}'`,
+      options
+    );
+  }
+
+  public async isVisible(options: IElementOptions = {}): Promise<boolean> {
+    try {
+      const isVisible = await this.getLocator().isVisible({ timeout: options.timeout || 5000 });
+      return isVisible;
+    } catch (error) {
+      if (options.stopOnError === false) {
+        return false;
+      }
+      throw error;
+    }
+  }
 }

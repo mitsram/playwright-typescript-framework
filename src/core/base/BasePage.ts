@@ -2,11 +2,13 @@ import { Page } from '@playwright/test';
 import { ElementActions } from '../actions/ElementActions';
 import { WaitActions } from '../actions/WaitActions';
 import { NavigationActions } from '../actions/NavigationActions';
+import { initializeElementHelpers } from '../elements/ElementHelpers';
 import { Logger } from '../../utils/Logger';
 import { ConfigManager } from '../config/ConfigManager';
 import { IElementOptions } from '../../types/IElementOptions';
 
 export abstract class BasePage {
+  
   protected page: Page;
   protected elementActions: ElementActions;
   protected waitActions: WaitActions;
@@ -15,11 +17,14 @@ export abstract class BasePage {
   protected configManager = ConfigManager.getInstance();
   protected abstract pageUrl: string;
 
-  constructor(page: Page) {
+  constructor(page: Page) {    
     this.page = page;
     this.elementActions = new ElementActions(page);
     this.waitActions = new WaitActions(page);
     this.navigationActions = new NavigationActions(page);
+    
+    // Initialize element helpers with current page
+    initializeElementHelpers(page);
   }
 
   /**
@@ -120,8 +125,9 @@ export abstract class BasePage {
   /**
    * Switch to iframe
    */
-  protected async switchToFrame(frameSelector: string): Promise<Page> {
-    const frame = this.page.frameLocator(frameSelector);
+  protected async switchToFrame(frameSelector: string): Promise<Page> {    
+    // Note: Modern Playwright uses frameLocator for frame handling
+    this.page.frameLocator(frameSelector);
     return this.page;
   }
 

@@ -27,4 +27,30 @@ export class FileUpload extends BaseElement {
         options
       );
     }
+
+    public async hasFiles(options: IElementOptions = {}): Promise<boolean> {
+      return this.executeWithRetry(
+        async () => {
+          await this.waitForVisible(options.timeout);
+          const files = await this.getLocator().evaluate((input: HTMLInputElement) => {
+            return input.files ? input.files.length > 0 : false;
+          });
+          return files;
+        },
+        'check if files are uploaded',
+        options
+      );
+    }
+
+    public async isVisible(options: IElementOptions = {}): Promise<boolean> {
+      try {
+        const isVisible = await this.getLocator().isVisible({ timeout: options.timeout || 5000 });
+        return isVisible;
+      } catch (error) {
+        if (options.stopOnError === false) {
+          return false;
+        }
+        throw error;
+      }
+    }
 }

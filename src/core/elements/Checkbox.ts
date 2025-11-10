@@ -48,5 +48,28 @@ export class Checkbox extends BaseElement {
         await this.check(options);
       }
     }
+
+    public async setChecked(shouldBeChecked: boolean, options: IElementOptions = {}): Promise<void> {
+      await this.executeWithRetry(
+        async () => {
+          await this.waitForEnabled(options.timeout);
+          await this.getLocator().setChecked(shouldBeChecked, { force: options.force });
+        },
+        `set checkbox to ${shouldBeChecked}`,
+        { waitForVisible: true, scrollIntoView: true, ...options }
+      );
+    }
+
+    public async isVisible(options: IElementOptions = {}): Promise<boolean> {
+      try {
+        const isVisible = await this.getLocator().isVisible({ timeout: options.timeout || 5000 });
+        return isVisible;
+      } catch (error) {
+        if (options.stopOnError === false) {
+          return false;
+        }
+        throw error;
+      }
+    }
 }
   

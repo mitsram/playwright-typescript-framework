@@ -11,6 +11,7 @@ export interface TestFixtures {
 }
 
 export const test = base.extend<TestFixtures>({
+  
   webDriver: async ({}, use, testInfo) => {
     const webDriver = new WebDriver();
     const logger = Logger.getInstance();

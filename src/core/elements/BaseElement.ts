@@ -21,6 +21,7 @@ export abstract class BaseElement {
   }
 
   private normalizeSelector(selector: ElementSelector): string {
+
     if (typeof selector === 'string') {
       return selector;
     }
@@ -100,6 +101,7 @@ export abstract class BaseElement {
   }
 
   protected async waitForVisible(timeout?: number): Promise<void> {
+
     const waitTimeout = timeout ?? this.defaultTimeout;
     
     try {
@@ -117,6 +119,7 @@ export abstract class BaseElement {
   }
 
   protected async waitForEnabled(timeout?: number): Promise<void> {
+
     const waitTimeout = timeout ?? this.defaultTimeout;
     
     try {
@@ -147,6 +150,7 @@ export abstract class BaseElement {
   }
 
   public async isVisible(options: IElementOptions = {}): Promise<boolean> {
+
     return this.executeWithRetry(
       async () => {
         return await this.getLocator().isVisible();
@@ -157,6 +161,7 @@ export abstract class BaseElement {
   }
 
   public async isEnabled(options: IElementOptions = {}): Promise<boolean> {
+
     return this.executeWithRetry(
       async () => {
         return await this.getLocator().isEnabled();
@@ -177,10 +182,8 @@ export abstract class BaseElement {
     );
   }
 
-  public async getAttribute(
-    attributeName: string,
-    options: IElementOptions = {}
-  ): Promise<string | null> {
+  public async getAttribute(attributeName: string, options: IElementOptions = {}): Promise<string | null> {
+
     return this.executeWithRetry(
       async () => {
         return await this.getLocator().getAttribute(attributeName);
@@ -190,10 +193,8 @@ export abstract class BaseElement {
     );
   }
 
-  public async waitForElementCount(
-    expectedCount: number,
-    timeout?: number
-  ): Promise<void> {
+  public async waitForElementCount(expectedCount: number, timeout?: number): Promise<void> {
+    
     const waitTimeout = timeout ?? this.defaultTimeout;
     
     try {

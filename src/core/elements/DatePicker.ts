@@ -28,4 +28,32 @@ export class DatePicker extends BaseElement {
         options
       );
     }
+
+    public async clear(options: IElementOptions = {}): Promise<void> {
+      await this.executeWithRetry(
+        async () => {
+          await this.waitForEnabled(options.timeout);
+          await this.getLocator().clear({ force: options.force });
+        },
+        'clear date picker',
+        { waitForVisible: true, ...options }
+      );
+    }
+
+    public async selectToday(options: IElementOptions = {}): Promise<void> {
+      const today = new Date().toISOString().split('T')[0];
+      await this.selectDate(today, options);
+    }
+
+    public async isVisible(options: IElementOptions = {}): Promise<boolean> {
+      try {
+        const isVisible = await this.getLocator().isVisible({ timeout: options.timeout || 5000 });
+        return isVisible;
+      } catch (error) {
+        if (options.stopOnError === false) {
+          return false;
+        }
+        throw error;
+      }
+    }
 }

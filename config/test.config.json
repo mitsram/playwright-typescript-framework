@@ -17,7 +17,7 @@
     },
     "environment": {
       "name": "test",
-      "url": "https://saucedemo.com",
+      "url": "https://www.originenergy.com.au",
       "apiUrl": "https://petstore.swagger.io",
       "credentials": {
         "username": "testuser",

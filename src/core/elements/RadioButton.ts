@@ -28,4 +28,27 @@ export class RadioButton extends BaseElement {
         options
       );
     }
+
+    public async getValue(options: IElementOptions = {}): Promise<string | null> {
+      return this.executeWithRetry(
+        async () => {
+          await this.waitForVisible(options.timeout);
+          return await this.getLocator().getAttribute('value');
+        },
+        'get radio button value',
+        options
+      );
+    }
+
+    public async isVisible(options: IElementOptions = {}): Promise<boolean> {
+      try {
+        const isVisible = await this.getLocator().isVisible({ timeout: options.timeout || 5000 });
+        return isVisible;
+      } catch (error) {
+        if (options.stopOnError === false) {
+          return false;
+        }
+        throw error;
+      }
+    }
 }
